@@ -1,0 +1,44 @@
+agent:
+  type: "ppo"
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  hidden_dims: [256, 256]
+  episodes: 5000
+  batch_size: 256
+  update_epochs: 10
+
+environment:
+  initial_capital: 100000
+  max_position: 10
+  commission_per_contract: 2.50
+  tick_value: 12.50
+  tick_size: 0.25
+  slippage_ticks: 1
+
+data:
+  lookback_window: 60
+  features:
+    - price
+    - volume
+    - bid_ask_spread
+    - order_imbalance
+    - volatility
+  train_start: "2020-01-01"
+  train_end: "2023-12-31"
+  test_start: "2024-01-01"
+  test_end: "2024-06-30"
+
+risk:
+  max_drawdown: 0.08
+  position_sizing: "kelly"
+  stop_loss_pct: 0.02
+  take_profit_pct: 0.04
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  tensorboard: true
