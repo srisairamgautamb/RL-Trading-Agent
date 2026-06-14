@@ -1,6 +1,6 @@
 # RL Trading Agent
 
-A production-grade reinforcement learning trading system for E-mini S&P 500 futures. Implements multiple RL algorithms with high-frequency tick data processing, comprehensive risk management, and real-time performance analytics.
+A reinforcement learning trading system for E-mini S&P 500 futures. Implements multiple RL algorithms with high-frequency tick data processing, comprehensive risk management, and real-time performance analytics.
 
 ## Overview
 
